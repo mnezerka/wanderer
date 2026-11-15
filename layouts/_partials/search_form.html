@@ -6,7 +6,13 @@
 
         <div class="search-filter-section">
             <div class="search-filter-label">{{ T "categories" }}</div>
-            <div id="search-category-chips" class="search-chips"></div>
+            <div class="search-tag-autocomplete">
+                <div id="search-cat-selected" class="search-chips"></div>
+                <div class="search-tag-input-wrap">
+                    <input type="text" id="search-cat-input" autocomplete="off" placeholder="…"/>
+                    <ul id="search-cat-dropdown" class="search-tag-dropdown" hidden></ul>
+                </div>
+            </div>
         </div>
 
         <div class="search-filter-section">
@@ -31,88 +37,79 @@
     var searchEl = document.getElementById('search-query');
     if (searchEl) searchEl.value = params.get('s') || '';
 
-    var activeCats = new Set(params.getAll('cat'));
-    var activeTags = new Set(params.getAll('tag'));
+    function makeAutocomplete(selectedId, inputId, dropdownId, initialSelection) {
+        var allItems = [];
+        var selected = new Set(initialSelection);
 
-    /* ---- category chips (small list) ---- */
-    function buildChips(containerId, items, activeSet, paramName) {
-        var container = document.getElementById(containerId);
-        if (!container) return;
-        items.forEach(function(item) {
-            var chip = document.createElement('span');
-            chip.className = 'search-chip' + (activeSet.has(item) ? ' active' : '');
-            chip.textContent = item;
-            chip.dataset.value = item;
-            chip.dataset.param = paramName;
-            chip.addEventListener('click', function() { chip.classList.toggle('active'); });
-            container.appendChild(chip);
-        });
-    }
-
-    /* ---- tag autocomplete ---- */
-    var allTags = [];
-    var selectedTags = new Set(activeTags);
-
-    function renderSelectedTags() {
-        var container = document.getElementById('search-tag-selected');
-        container.innerHTML = '';
-        selectedTags.forEach(function(t) {
-            var chip = document.createElement('span');
-            chip.className = 'search-chip active search-chip-removable';
-            chip.textContent = t;
-            var x = document.createElement('span');
-            x.className = 'search-chip-remove';
-            x.textContent = '×';
-            x.addEventListener('click', function(e) {
-                e.stopPropagation();
-                selectedTags.delete(t);
-                renderSelectedTags();
+        function renderSelected() {
+            var container = document.getElementById(selectedId);
+            container.innerHTML = '';
+            selected.forEach(function(item) {
+                var chip = document.createElement('span');
+                chip.className = 'search-chip active search-chip-removable';
+                chip.textContent = item;
+                var x = document.createElement('span');
+                x.className = 'search-chip-remove';
+                x.textContent = '×';
+                x.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    selected.delete(item);
+                    renderSelected();
+                });
+                chip.appendChild(x);
+                container.appendChild(chip);
             });
-            chip.appendChild(x);
-            container.appendChild(chip);
-        });
-    }
-
-    function showDropdown(query) {
-        var drop = document.getElementById('search-tag-dropdown');
-        var q = query.toLowerCase();
-        var matches = allTags.filter(function(t) {
-            return !selectedTags.has(t) && t.toLowerCase().includes(q);
-        }).slice(0, 12);
-
-        drop.innerHTML = '';
-        if (!matches.length) { drop.hidden = true; return; }
-
-        matches.forEach(function(t) {
-            var li = document.createElement('li');
-            li.textContent = t;
-            li.addEventListener('mousedown', function(e) {
-                e.preventDefault();
-                selectedTags.add(t);
-                renderSelectedTags();
-                document.getElementById('search-tag-input').value = '';
-                drop.hidden = true;
-            });
-            drop.appendChild(li);
-        });
-        drop.hidden = false;
-    }
-
-    var tagInput = document.getElementById('search-tag-input');
-    tagInput.addEventListener('input', function() { showDropdown(this.value); });
-    tagInput.addEventListener('focus', function() { if (this.value) showDropdown(this.value); });
-    tagInput.addEventListener('blur', function() {
-        setTimeout(function() {
-            document.getElementById('search-tag-dropdown').hidden = true;
-        }, 150);
-    });
-    tagInput.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            document.getElementById('search-tag-dropdown').hidden = true;
         }
-    });
 
-    /* ---- load index ---- */
+        function showDropdown(query) {
+            var drop = document.getElementById(dropdownId);
+            var q = query.toLowerCase();
+            var matches = allItems.filter(function(t) {
+                return !selected.has(t) && t.toLowerCase().includes(q);
+            }).slice(0, 12);
+
+            drop.innerHTML = '';
+            if (!matches.length) { drop.hidden = true; return; }
+
+            matches.forEach(function(t) {
+                var li = document.createElement('li');
+                li.textContent = t;
+                li.addEventListener('mousedown', function(e) {
+                    e.preventDefault();
+                    selected.add(t);
+                    renderSelected();
+                    document.getElementById(inputId).value = '';
+                    drop.hidden = true;
+                });
+                drop.appendChild(li);
+            });
+            drop.hidden = false;
+        }
+
+        var input = document.getElementById(inputId);
+        input.addEventListener('input', function() { showDropdown(this.value); });
+        input.addEventListener('focus', function() { if (this.value) showDropdown(this.value); });
+        input.addEventListener('blur', function() {
+            setTimeout(function() {
+                document.getElementById(dropdownId).hidden = true;
+            }, 150);
+        });
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') document.getElementById(dropdownId).hidden = true;
+        });
+
+        return {
+            setItems: function(items) {
+                allItems = items;
+                renderSelected();
+            },
+            getSelected: function() { return selected; }
+        };
+    }
+
+    var catAC = makeAutocomplete('search-cat-selected', 'search-cat-input', 'search-cat-dropdown', params.getAll('cat'));
+    var tagAC = makeAutocomplete('search-tag-selected', 'search-tag-input', 'search-tag-dropdown', params.getAll('tag'));
+
     fetch(search_index_url)
         .then(function(r) { return r.json(); })
         .then(function(data) {
@@ -121,27 +118,19 @@
                 (p.categories || []).forEach(function(c) { cats.add(c); });
                 (p.tags || []).forEach(function(t) { tags.add(t); });
             });
-
-            buildChips('search-category-chips', Array.from(cats).sort(), activeCats, 'cat');
-
-            allTags = Array.from(tags).sort();
-            renderSelectedTags();
+            catAC.setItems(Array.from(cats).sort());
+            tagAC.setItems(Array.from(tags).sort());
         })
         .catch(function(e) { console.error('search form index load failed', e); });
 
-    /* ---- submit ---- */
     document.getElementById('search-form').addEventListener('submit', function(e) {
         e.preventDefault();
         var url = new URL(this.action);
         var s = document.getElementById('search-query').value.trim();
         if (s) url.searchParams.set('s', s);
 
-        document.querySelectorAll('#search-category-chips .search-chip.active').forEach(function(chip) {
-            url.searchParams.append('cat', chip.dataset.value);
-        });
-        selectedTags.forEach(function(t) {
-            url.searchParams.append('tag', t);
-        });
+        catAC.getSelected().forEach(function(c) { url.searchParams.append('cat', c); });
+        tagAC.getSelected().forEach(function(t) { url.searchParams.append('tag', t); });
 
         window.location.href = url.toString();
     });
