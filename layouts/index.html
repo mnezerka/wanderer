@@ -1,7 +1,7 @@
-{{ define "main" }}
+{{- define "main" -}}
 
-{{ $paginator := .Paginate (where $.Site.RegularPages "Type" "==" "posts") }}
+{{- $paginator := .Paginate (where $.Site.RegularPages "Type" "==" "posts") -}}
 
-{{ partial "list_with_image" $paginator }}
+{{- partial "list_with_image" $paginator -}}
 
-{{ end }}
+{{- end -}}

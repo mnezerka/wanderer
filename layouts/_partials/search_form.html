@@ -1,15 +1,15 @@
-<aside>
+<aside aria-label="Search">
     <h2>{{ T "search" }}</h2>
 
     <form action="{{ "search" | absURL }}" id="search-form">
-        <input id="search-query" name="s" placeholder="{{ T "search" }}"/>
+        <input id="search-query" type="search" name="s" placeholder="{{ T "search" }}">
 
         <div class="search-filter-section">
             <div class="search-filter-label">{{ T "categories" }}</div>
             <div class="search-tag-autocomplete">
                 <div id="search-cat-selected" class="search-chips"></div>
                 <div class="search-tag-input-wrap">
-                    <input type="text" id="search-cat-input" autocomplete="off" placeholder="…"/>
+                    <input type="text" id="search-cat-input" autocomplete="off" placeholder="…">
                     <ul id="search-cat-dropdown" class="search-tag-dropdown" hidden></ul>
                 </div>
             </div>
@@ -20,7 +20,7 @@
             <div class="search-tag-autocomplete">
                 <div id="search-tag-selected" class="search-chips"></div>
                 <div class="search-tag-input-wrap">
-                    <input type="text" id="search-tag-input" autocomplete="off" placeholder="…"/>
+                    <input type="text" id="search-tag-input" autocomplete="off" placeholder="…">
                     <ul id="search-tag-dropdown" class="search-tag-dropdown" hidden></ul>
                 </div>
             </div>

@@ -41,7 +41,7 @@ params:
 #  titleColor: green
   titleSuffix: Demo Site
 #  titleSuffixColor: red
-  poweredBy: Powered by <a href='http://www.gohugo.io/'>Hugo</a>
+  poweredBy: Powered by <a href="http://www.gohugo.io/">Hugo</a>
   mapyCzApiKey: "XuWC4G9t0QFM3t-Ra5iKyxc54dal-3wsHFNTGsI04Ew"
   mapClustering: "no"
   showLastModified: "yes"

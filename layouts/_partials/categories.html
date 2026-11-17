@@ -1,8 +1,8 @@
-<aside>
+<aside aria-label="Categories">
     <h2>{{ T "categories" }}</h2>
     <ul>
-        {{ range .Site.Taxonomies.categories}}
+        {{- range .Site.Taxonomies.categories -}}
             <li><a href="{{ .Page.Permalink }}">{{ .Page.Title }}</a> ({{ .Count }})</li>
-        {{ end }}
+        {{- end -}}
     </ul>
 </aside>

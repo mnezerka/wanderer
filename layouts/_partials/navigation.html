@@ -1,9 +1,9 @@
 <nav class="main-navigation">
     <div class="main-menu">
         <ul>
-            {{ range .Site.Menus.main }}
+            {{- range .Site.Menus.main }}
                 <li><a href="{{ .URL }}" title="{{ .Title }}">{{ .Name }}</a></li>
-            {{ end }}
+            {{- end }}
         </ul>
     </div>
 </nav>

@@ -1,15 +1,14 @@
-{{ $paginator := . }}
-{{ range $paginator.Pages }}
-    {{ $title := .Title }}
-    {{ $summary := .Summary }}
-    {{ $link := .RelPermalink }}
-    {{ $tripInfo := partial "get-trip-info.html" . }}
-
+{{- $paginator := . -}}
+{{- range $paginator.Pages -}}
+    {{- $title := .Title -}}
+    {{- $summary := .Summary -}}
+    {{- $link := .RelPermalink -}}
+    {{- $tripInfo := partial "get-trip-info.html" . }}
     <article class="entry">
         <header class="entry-header">
             <h2 class="entry-title">
                 <span class="maintitle"><a href="{{ $link }}">{{ .Title }}</a></span>
-                {{ if gt $tripInfo.tripIndex -1 }}
+                {{- if gt $tripInfo.tripIndex -1 }}
                     <span class="subtitle">
                         <a href="{{ $tripInfo.tripLink }}">
                             {{- $tripInfo.tripIndex -}}/{{- $tripInfo.tripCount -}}
@@ -17,31 +16,31 @@
                             {{- $tripInfo.tripTitle -}}
                         </a>
                     </span>
-                {{ end }}
+                {{- end }}
             </h2>
 
-            <div class ="entry-date"><time datetime="{{ .Date }}">{{ i18n "date" . }}</time></div>
+            <div class="entry-date"><time datetime="{{ .Date }}">{{ i18n "date" . }}</time></div>
         </header>
 
-        {{/* featured image */}}
-        {{ range .Page.Resources.ByType "image"}}
-            {{ if isset .Params "featured" }}
-                <div class="entry-featured-image">
-                    <a href="{{ $link }}">
-                        <img class="size-full" src="{{ .Permalink }}" alt="{{ .Title}}" />
-                    </a>
-                </div>
-            {{ end }}
-        {{ end }}
+        {{- /* featured image */ -}}
+        {{- range .Page.Resources.ByType "image" -}}
+            {{- if isset .Params "featured" }}
+        <div class="entry-featured-image">
+            <a href="{{ $link }}">
+                <img class="size-full" src="{{ .Permalink }}" alt="{{ .Title}}" >
+            </a>
+        </div>
+            {{- end -}}
+        {{- end -}}
 
-        {{/* entry summary */}}
+        {{- /* entry summary */ -}}
         {{ if ne .Site.Params.hiddenPostSummaryInHomePage true }}
-            <div class="entry-content">{{ $summary | plainify | htmlUnescape }}</div>
-        {{ end }}
+        <div class="entry-content">{{ $summary | plainify | htmlUnescape }}</div>
+        {{- end -}}
 
         <p class="entry-read-more"><a href="{{ .Permalink }}">{{ T "read_more" }} ...</a></p>
 
-        {{ partial "entry-meta" .}}
+        {{- partial "entry-meta" . -}}
 
     </article>
 {{ end }}

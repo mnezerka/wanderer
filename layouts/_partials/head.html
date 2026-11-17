@@ -1,9 +1,9 @@
     <meta charset="utf-8">
     <title>{{ block "title" . }}{{ with .Params.Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{ end }}</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes" >
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{if .IsPage}}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}">
 
-    <!-- try to disable caching in a browser -->
+<!-- try to disable caching in a browser -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -15,72 +15,72 @@
         const search_index_url = "{{ "index.json" | absURL }}";
     </script>
 
-    {{ $res := resources.Get "css/global.css" }}
-    {{ $resfp := $res | fingerprint "md5" }}
+    {{- $res := resources.Get "css/global.css" -}}
+    {{- $resfp := $res | fingerprint "md5" -}}
     <link rel="stylesheet" href="{{ $res.Permalink }}?v={{ $resfp.Data.Integrity }}">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/7.1.0/fuse.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js"></script>
-    <!-- <script src="{{ "js/search.js" | absURL }}"></script> -->
+<!-- <script src="{{ "js/search.js" | absURL }}"></script> -->
 
-    <!-- Leaflet - make sure to put script AFTER Leaflet's CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A==" crossorigin=""/>
-    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA==" crossorigin=""></script>
+<!-- Leaflet - make sure to put script AFTER Leaflet's CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A==" crossorigin>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA==" crossorigin></script>
 
-    <!-- Leaflet plugin for renderig gpx tracks-->
+<!-- Leaflet plugin for renderig gpx tracks-->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/2.2.0/gpx.min.js"></script>
 
-    <!--  leaflet full screen control - https://github.com/brunob/leaflet.fullscreen -->
-    <script src='https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/Leaflet.fullscreen.min.js'></script>
-    <link href='https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/leaflet.fullscreen.css' rel='stylesheet' />
+<!--  leaflet full screen control - https://github.com/brunob/leaflet.fullscreen -->
+    <script src="https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/Leaflet.fullscreen.min.js"></script>
+    <link href="https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/leaflet.fullscreen.css" rel="stylesheet">
 
-    <!--  leaflet awesome markers -  https://github.com/lennardv2/Leaflet.awesome-markers-->
+<!--  leaflet awesome markers -  https://github.com/lennardv2/Leaflet.awesome-markers-->
     <script src="{{ "leaflet-awesome-markers/leaflet.awesome-markers.js" | absURL }}"></script>
     <link rel="stylesheet" href="{{ "leaflet-awesome-markers/leaflet.awesome-markers.css" | absURL }}">
 
-    {{ $res = resources.Get "css/maps.css" }}
-    {{ $resfp = $res | fingerprint "md5" }}
+    {{- $res = resources.Get "css/maps.css" -}}
+    {{- $resfp = $res | fingerprint "md5" -}}
     <link rel="stylesheet" href="{{ $res.RelPermalink }}?v={{ $resfp.Data.Integrity }}">
 
-    {{ $res := resources.Get "js/maps.js" }}
-    {{ $resfp = $res | fingerprint "md5" }}
+    {{- $res := resources.Get "js/maps.js" -}}
+    {{- $resfp = $res | fingerprint "md5" -}}
     <script src="{{ $res.Permalink }}?v={{ $resfp.Data.Integrity }}"></script>
 
-    {{ $res := resources.Get "js/maps-leaflet.js" }}
-    {{ $resfp = $res | fingerprint "md5" }}
+    {{- $res := resources.Get "js/maps-leaflet.js" -}}
+    {{- $resfp = $res | fingerprint "md5" -}}
     <script src="{{ $res.Permalink }}?v={{ $resfp.Data.Integrity }}"></script>
 
-    {{ $res := resources.Get "js/geonet.js" }}
-    {{ $resfp = $res | fingerprint "md5" }}
+    {{- $res := resources.Get "js/geonet.js" -}}
+    {{- $resfp = $res | fingerprint "md5" -}}
     <script src="{{ $res.Permalink }}?v={{ $resfp.Data.Integrity }}"></script>
 
-    <!-- this is import of js functionality for search execution and rendering of results -->
-    {{ $res := resources.Get "js/search.js" }}
-    {{ $resfp = $res | fingerprint "md5" }}
+<!-- this is import of js functionality for search execution and rendering of results -->
+    {{- $res := resources.Get "js/search.js" -}}
+    {{- $resfp = $res | fingerprint "md5" -}}
     <script src="{{ $res.Permalink }}?v={{ $resfp.Data.Integrity }}"></script>
 
-    <!-- this is import of js functionality for tags geocoding (used on stat template)-->
-    {{ $res := resources.Get "js/geocoding.js" }}
-    {{ $resfp = $res | fingerprint "md5" }}
+<!-- this is import of js functionality for tags geocoding (used on stat template)-->
+    {{- $res := resources.Get "js/geocoding.js" -}}
+    {{- $resfp = $res | fingerprint "md5" -}}
     <script src="{{ $res.Permalink }}?v={{ $resfp.Data.Integrity }}"></script>
 
 
     {{- if (eq site.Params.mapClustering "yes") -}}
     <!-- leaflet marker clusterer - https://github.com/Leaflet/Leaflet.markercluster -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css">
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster-src.js"></script>
     {{- end -}}
 
     <script src="https://kit.fontawesome.com/2b8c919a81.js" crossorigin="anonymous"></script>
 
-    <link rel="stylesheet" href="{{ "svelte-grid-gallery/svelte-grid-gallery.css" | absURL }}" />
+    <link rel="stylesheet" href="{{ "svelte-grid-gallery/svelte-grid-gallery.css" | absURL }}">
     <script src="{{ "svelte-grid-gallery/svelte-grid-gallery.js" | absURL }}"></script>
 
-    <!-- chart.js is used for drawing elevation profiles -->
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+<!-- chart.js is used for drawing elevation profiles -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
 
-    <!-- google fonts-->
+<!-- google fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
