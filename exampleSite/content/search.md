@@ -11,7 +11,8 @@ No content shown here is rendered, all content is based in the template layouts/
 
 Setting a very low sitemap priority will tell search engines this is not important content.
 
-This implementation uses Fusejs, jquery and mark.js
+This implementation uses a plain case- and diacritic-insensitive substring
+search (no external search library) plus jquery for rendering.
 
 
 ## Initial setup
@@ -38,13 +39,8 @@ i.e. add `category`
 ...
 \```
 
-### Edit fuse.js options to Search
-`static/js/search.js`
+### Edit the searched fields
+`assets/js/search.js`
 \```
-keys: [
-  "title",
-  "contents",
-  "tags",
-  "categories"
-]
+var searchKeys = ["title", "contents", "tags", "categories"];
 \```

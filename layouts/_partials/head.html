@@ -13,16 +13,21 @@
         // it is done this way since absURL is important here, this informaton
         // (rootURL, absURL) is not known inside js/search.js
         const search_index_url = "{{ "index.json" | absURL }}";
+
+        // i18n strings bridged to js/search.js, which (as a static asset)
+        // cannot call Hugo's T function itself
+        const search_i18n = {{ dict
+            "prompt" (T "search_prompt")
+            "noResults" (T "search_no_results")
+            | jsonify | safeJS }};
     </script>
 
     {{- $res := resources.Get "css/global.css" -}}
     {{- $resfp := $res | fingerprint "md5" -}}
     <link rel="stylesheet" href="{{ $res.Permalink }}?v={{ $resfp.Data.Integrity }}">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/7.1.0/fuse.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js"></script>
-<!-- <script src="{{ "js/search.js" | absURL }}"></script> -->
+    <!-- <script src="{{ "js/search.js" | absURL }}"></script> -->
 
 <!-- Leaflet - make sure to put script AFTER Leaflet's CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A==" crossorigin>

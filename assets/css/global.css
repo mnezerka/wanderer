@@ -662,6 +662,24 @@ button#search-tags {
     display: none;
 }
 
+.search-result {
+    margin-bottom: 14px;
+}
+
+.search-snippet {
+    line-height: 1.5;
+}
+
+.search-segment {
+    display: block;
+    margin: 4px 0;
+}
+
+.search-snippet mark {
+    background-color: #ffe066;
+    padding: 0 1px;
+}
+
 /**************************************** search filters */
 
 .search-filter-section {

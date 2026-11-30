@@ -18,6 +18,12 @@ tags_all:
 search:
   other: Hledat
 
+search_prompt:
+  other: Zadejte prosím slovo nebo frázi výše
+
+search_no_results:
+  other: Nic nenalezeno
+
 read_more:
   other: Číst dál
 

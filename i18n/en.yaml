@@ -18,6 +18,12 @@ tags_all:
 search:
   other: Search
 
+search_prompt:
+  other: Please enter a word or phrase above
+
+search_no_results:
+  other: Nothing found
+
 read_more:
   other: Read more
 
