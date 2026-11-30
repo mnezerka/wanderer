@@ -15,6 +15,8 @@
         <div class="search-result" id="summary-${key}">
             <h4><a href="${link}">${title}</a></h4>
             <div class="search-snippet">${snippet}</div>
+            ${isset categories }<div class="cats-links"><i class="icon fas fa-folder"></i>${categories}</div>${end}
+            ${isset tags }<div class="tags-links"><i class="icon fas fa-tag"></i>${tags}</div>${end}
         </div>
 
         </script>

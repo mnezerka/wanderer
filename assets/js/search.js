@@ -97,14 +97,39 @@ function populateResults(result) {
     var contents = value.item.contents || "";
     var snippet = buildSnippet(contents, value.query);
     var title = highlightText(value.item.title || "", value.query);
+    var categories = renderTerms(value.item.categories, value.query, filterCats);
+    var tags = renderTerms(value.item.tags, value.query, filterTags);
 
     //pull template from hugo template definition
     var templateDefinition = $('#search-result-template').html();
 
     //replace values
-    var output = render(templateDefinition,{key:key,title:title,link:value.item.permalink,tags:value.item.tags,categories:value.item.categories,snippet:snippet});
+    var output = render(templateDefinition,{key:key,title:title,link:value.item.permalink,tags:tags,categories:categories,snippet:snippet});
     $('#search-results').append(output);
   });
+}
+
+// Render a list of terms (tags or categories) as a comma-separated list,
+// matching the tags/categories style used on posts. When a term matches the
+// active text query its matching substring is wrapped in <mark>; when a term
+// is one of the active filters for that taxonomy the whole term is wrapped in
+// <mark> so the selected tag/category stands out.
+function renderTerms(terms, query, activeFilters) {
+  if (!Array.isArray(terms) || terms.length === 0) return "";
+
+  var nQuery = normalize(query);
+  var filters = (activeFilters || []).map(normalize);
+
+  return terms.map(function(term) {
+    var nTerm = normalize(term);
+    if (filters.indexOf(nTerm) !== -1) {
+      return "<mark>" + escapeHtml(term) + "</mark>";
+    }
+    if (nQuery && nTerm.includes(nQuery)) {
+      return highlightText(term, query);
+    }
+    return escapeHtml(term);
+  }).join(", ");
 }
 
 // Escape a short piece of text (e.g. a title) and wrap every case/diacritic-

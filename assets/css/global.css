@@ -671,9 +671,22 @@ button#search-tags {
     margin: 12px 0;
 }
 
-.search-snippet mark {
+.search-result mark {
     background-color: #ffe066;
     padding: 0 1px;
+}
+
+.search-result .cats-links,
+.search-result .tags-links {
+    color: #595959;
+    font-size: 85%;
+    line-height: 1.5;
+    margin-top: 3px;
+}
+
+.search-result .cats-links .icon,
+.search-result .tags-links .icon {
+    margin-right: 5px;
 }
 
 /**************************************** search filters */
@@ -762,6 +775,8 @@ button#search-tags {
     position: relative;
 }
 
+#search-query,
+#search-cat-input,
 #search-tag-input {
     width: 100%;
     box-sizing: border-box;
