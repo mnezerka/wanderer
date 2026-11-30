@@ -652,14 +652,41 @@ button#search-tags {
 
 #search-results {
     margin-top: 10px;
-    padding: 5px;
-    font-family: monospace;
-    font-size: 10pt;
-    background-color: #eee;
 }
 
 #search-results.hidden {
     display: none;
+}
+
+.search-result {
+    margin-bottom: 14px;
+}
+
+.search-snippet {
+    line-height: 1.5;
+}
+
+.search-segment {
+    display: block;
+    margin: 12px 0;
+}
+
+.search-result mark {
+    background-color: #ffe066;
+    padding: 0 1px;
+}
+
+.search-result .cats-links,
+.search-result .tags-links {
+    color: #595959;
+    font-size: 85%;
+    line-height: 1.5;
+    margin-top: 3px;
+}
+
+.search-result .cats-links .icon,
+.search-result .tags-links .icon {
+    margin-right: 5px;
 }
 
 /**************************************** search filters */
@@ -748,6 +775,8 @@ button#search-tags {
     position: relative;
 }
 
+#search-query,
+#search-cat-input,
 #search-tag-input {
     width: 100%;
     box-sizing: border-box;
