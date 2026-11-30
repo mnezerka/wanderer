@@ -652,10 +652,6 @@ button#search-tags {
 
 #search-results {
     margin-top: 10px;
-    padding: 5px;
-    font-family: monospace;
-    font-size: 10pt;
-    background-color: #eee;
 }
 
 #search-results.hidden {
@@ -672,7 +668,7 @@ button#search-tags {
 
 .search-segment {
     display: block;
-    margin: 4px 0;
+    margin: 12px 0;
 }
 
 .search-snippet mark {
