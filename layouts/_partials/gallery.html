@@ -1,7 +1,17 @@
 {{ $parent := . }}
 
 {{ with .Page.Resources.ByType "image" -}}
-  {{- $parent.Scratch.Set "sorted" (sort . ".Params.weight" "asc") -}}
+  {{- $weighted := slice -}}
+  {{- range . -}}
+    {{- $w := 0 -}}
+    {{- with .Params.weight -}}{{- $w = int . -}}{{- end -}}
+    {{- $weighted = $weighted | append (dict "w" $w "img" .) -}}
+  {{- end -}}
+  {{- $sorted := slice -}}
+  {{- range sort $weighted "w" "asc" -}}
+    {{- $sorted = $sorted | append .img -}}
+  {{- end -}}
+  {{- $parent.Scratch.Set "sorted" $sorted -}}
 {{- end -}}
 
 <style>
